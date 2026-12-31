@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/Card';
 import { BackupRestoreSection } from '@/features/backup/BackupRestoreSection';
 import { ChangePinModal } from '@/features/security/ChangePinModal';
+import { PwaInstallSection } from '@/features/settings/PwaInstallSection';
 import { useFinanceStore } from '@/stores/useFinanceStore';
 import { usePreferencesStore } from '@/stores/usePreferencesStore';
 import { useSecurityStore } from '@/stores/useSecurityStore';
@@ -201,6 +202,9 @@ export function SettingsPage() {
 
       {/* Backup & Restore */}
       <BackupRestoreSection />
+
+      {/* PWA & Offline */}
+      <PwaInstallSection />
 
       {/* Info Aplikasi */}
       <Card>

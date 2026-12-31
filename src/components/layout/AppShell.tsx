@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { usePreferencesStore } from '@/stores/usePreferencesStore';
 import { useSecurityStore } from '@/stores/useSecurityStore';
+import { PwaStatusBanner } from '@/components/layout/PwaStatusBanner';
 import { cn } from '@/utils/cn';
 import type { ThemeMode } from '@/types';
 
@@ -164,6 +165,7 @@ export function AppShell() {
 
         {/* Page Content */}
         <main className="mx-auto w-full max-w-4xl flex-1 px-4 pt-5 pb-24 md:px-8 md:pt-7 md:pb-12">
+          <PwaStatusBanner />
           <Outlet />
         </main>
       </div>
