@@ -1,10 +1,11 @@
 import { useMemo, useState } from 'react';
-import { ArrowDownLeft, ArrowUpRight, Plus, Search } from 'lucide-react';
+import { ArrowDownLeft, ArrowUpRight, Calendar, Plus, RotateCcw, Search } from 'lucide-react';
 import { DeleteTransactionDialog, TransactionFormModal } from '@/components/forms';
-import { SharedTabs } from '@/components/motion';
+import { NumberTicker, SharedTabs, TextScramble } from '@/components/motion';
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent } from '@/components/ui/Card';
 import { TransactionRow } from '@/features/transactions/TransactionRow';
+import { financialService } from '@/services';
 import { useFinanceStore } from '@/stores/useFinanceStore';
 import { usePreferencesStore } from '@/stores/usePreferencesStore';
 import type { Transaction } from '@/types';
@@ -23,18 +24,36 @@ export function TransactionsPage() {
 
   const [filter, setFilter] = useState<FilterType>('all');
   const [query, setQuery] = useState('');
+  const [startDate, setStartDate] = useState('');
+  const [endDate, setEndDate] = useState('');
   const [isCreating, setIsCreating] = useState(false);
   const [editingTxn, setEditingTxn] = useState<Transaction | null>(null);
   const [deletingTxn, setDeletingTxn] = useState<Transaction | null>(null);
+
+  const hasActiveFilters = filter !== 'all' || query.trim() !== '' || startDate !== '' || endDate !== '';
+
+  const resetFilters = () => {
+    setFilter('all');
+    setQuery('');
+    setStartDate('');
+    setEndDate('');
+  };
 
   const filteredTransactions = useMemo(() => {
     const q = query.trim().toLowerCase();
     return transactions.filter((txn) => {
       if (filter !== 'all' && txn.type !== filter) return false;
+      if (startDate && txn.date < startDate) return false;
+      if (endDate && txn.date > endDate) return false;
       if (q && !(txn.note ?? '').toLowerCase().includes(q)) return false;
       return true;
     });
-  }, [transactions, filter, query]);
+  }, [transactions, filter, query, startDate, endDate]);
+
+  const filteredSummary = useMemo(
+    () => financialService.calculateSummary(filteredTransactions, 0),
+    [filteredTransactions],
+  );
 
   return (
     <div className="space-y-5">
@@ -66,6 +85,75 @@ export function TransactionsPage() {
         </div>
       </div>
 
+      {/* Date Range Filter */}
+      <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-line bg-surface-elevated p-3">
+        <div className="flex items-center gap-1.5 text-xs font-medium text-ink-muted">
+          <Calendar className="h-3.5 w-3.5" />
+          <span>Rentang:</span>
+        </div>
+        <input
+          type="date"
+          value={startDate}
+          onChange={(e) => setStartDate(e.target.value)}
+          aria-label="Tanggal mulai"
+          className="h-8 rounded-lg border border-line bg-surface-subtle px-2.5 text-xs text-ink tabular-nums focus:border-line-strong focus:outline-none"
+        />
+        <span className="text-xs text-ink-subtle">s.d.</span>
+        <input
+          type="date"
+          value={endDate}
+          onChange={(e) => setEndDate(e.target.value)}
+          aria-label="Tanggal akhir"
+          className="h-8 rounded-lg border border-line bg-surface-subtle px-2.5 text-xs text-ink tabular-nums focus:border-line-strong focus:outline-none"
+        />
+        {hasActiveFilters && (
+          <button
+            type="button"
+            onClick={resetFilters}
+            className="ml-auto inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-ink-muted transition-colors hover:bg-surface-subtle hover:text-ink cursor-pointer"
+          >
+            <RotateCcw className="h-3 w-3" />
+            <span>Reset</span>
+          </button>
+        )}
+      </div>
+
+      {/* Filtered Summary Strip */}
+      {filteredTransactions.length > 0 && (
+        <div className="grid grid-cols-3 gap-2.5">
+          <div className="rounded-xl border border-line bg-surface-elevated px-3.5 py-2.5">
+            <p className="text-[11px] text-ink-muted">Pemasukan</p>
+            <p className="mt-0.5 font-mono text-sm font-semibold text-income">
+              {hideBalances ? (
+                <TextScramble text="Rp •••••" charset="numeric" />
+              ) : (
+                <NumberTicker value={filteredSummary.totalIncome} />
+              )}
+            </p>
+          </div>
+          <div className="rounded-xl border border-line bg-surface-elevated px-3.5 py-2.5">
+            <p className="text-[11px] text-ink-muted">Pengeluaran</p>
+            <p className="mt-0.5 font-mono text-sm font-semibold text-expense">
+              {hideBalances ? (
+                <TextScramble text="Rp •••••" charset="numeric" />
+              ) : (
+                <NumberTicker value={filteredSummary.totalExpense} />
+              )}
+            </p>
+          </div>
+          <div className="rounded-xl border border-line bg-surface-elevated px-3.5 py-2.5">
+            <p className="text-[11px] text-ink-muted">Selisih</p>
+            <p className="mt-0.5 font-mono text-sm font-semibold text-ink">
+              {hideBalances ? (
+                <TextScramble text="Rp •••••" charset="numeric" />
+              ) : (
+                <NumberTicker value={filteredSummary.netBalance} />
+              )}
+            </p>
+          </div>
+        </div>
+      )}
+
       {/* Transaction List / Empty State */}
       {filteredTransactions.length === 0 ? (
         <Card>
@@ -82,7 +170,7 @@ export function TransactionsPage() {
             <p className="mt-1 max-w-sm text-xs leading-relaxed text-ink-muted">
               {transactions.length === 0
                 ? 'Catat pemasukan atau pengeluaran pertama Anda. Data tersimpan otomatis di IndexedDB perangkat.'
-                : 'Coba ubah filter jenis transaksi atau kata kunci pencarian Anda.'}
+                : 'Coba ubah filter jenis transaksi, rentang tanggal, atau kata kunci pencarian.'}
             </p>
             {transactions.length === 0 && (
               <Button className="mt-4" size="sm" onClick={() => setIsCreating(true)}>

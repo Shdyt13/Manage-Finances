@@ -10,6 +10,7 @@ import {
   TrendingUp,
   Wallet,
 } from 'lucide-react';
+import { CashFlowChart } from '@/components/charts/CashFlowChart';
 import {
   DeleteTransactionDialog,
   OpeningBalanceModal,
@@ -25,7 +26,7 @@ import {
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { TransactionRow } from '@/features/transactions/TransactionRow';
-import { financialService } from '@/services';
+import { financialService, reportService } from '@/services';
 import { useFinanceStore } from '@/stores/useFinanceStore';
 import { usePreferencesStore } from '@/stores/usePreferencesStore';
 import type { Transaction, TransactionType } from '@/types';
@@ -87,6 +88,11 @@ export function DashboardPage() {
         openingBalance,
       ),
     [transactions, periodTransactions, openingBalance],
+  );
+
+  const chartSeries = useMemo(
+    () => reportService.buildDashboardSeries(transactions, range, now),
+    [transactions, range, now],
   );
 
   const recentTransactions = useMemo(() => transactions.slice(0, 5), [transactions]);
@@ -223,24 +229,30 @@ export function DashboardPage() {
           </div>
         </StackingCardItem>
 
-        {/* Card 2: Grafik Arus Keuangan (Recharts dihubungkan di Phase 3) */}
+        {/* Card 2: Grafik Arus Keuangan (Recharts) */}
         <StackingCardItem index={1} className="p-5 sm:p-6">
           <div className="flex items-center justify-between gap-2">
             <div>
               <h2 className="text-sm font-semibold text-ink">Arus Keuangan</h2>
               <p className="mt-0.5 text-xs text-ink-muted">
-                Perbandingan pemasukan dan pengeluaran ({periodTransactions.length} transaksi di
-                periode ini)
+                Perbandingan pemasukan &amp; pengeluaran ({periodTransactions.length} transaksi)
               </p>
             </div>
-            <TrendingUp className="h-4 w-4 text-ink-subtle" />
+            <div className="flex items-center gap-3 text-[11px] text-ink-muted">
+              <span className="inline-flex items-center gap-1">
+                <span className="h-2 w-2 rounded-full bg-income" />
+                Masuk
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <span className="h-2 w-2 rounded-full bg-expense" />
+                Keluar
+              </span>
+              <TrendingUp className="hidden h-4 w-4 text-ink-subtle sm:block" />
+            </div>
           </div>
 
-          <div className="mt-4 flex h-36 flex-col items-center justify-center rounded-xl border border-dashed border-line bg-surface-subtle/60 px-4 text-center">
-            <p className="text-sm font-medium text-ink">Visualisasi grafik interaktif</p>
-            <p className="mt-1 max-w-xs text-xs text-ink-muted">
-              Grafik batang &amp; tren arus kas (Recharts) akan ditambahkan pada Phase 3.
-            </p>
+          <div className="mt-4">
+            <CashFlowChart data={chartSeries} hideBalances={hideBalances} height={200} />
           </div>
         </StackingCardItem>
 
