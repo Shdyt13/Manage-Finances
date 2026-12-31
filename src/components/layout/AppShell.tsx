@@ -7,12 +7,14 @@ import {
   EyeOff,
   HardDrive,
   LayoutDashboard,
+  Lock,
   Moon,
   Settings,
   Sun,
   SunMoon,
 } from 'lucide-react';
 import { usePreferencesStore } from '@/stores/usePreferencesStore';
+import { useSecurityStore } from '@/stores/useSecurityStore';
 import { cn } from '@/utils/cn';
 import type { ThemeMode } from '@/types';
 
@@ -38,6 +40,7 @@ export function AppShell() {
   const setTheme = usePreferencesStore((s) => s.setTheme);
   const hideBalances = usePreferencesStore((s) => s.hideBalances);
   const toggleHideBalances = usePreferencesStore((s) => s.toggleHideBalances);
+  const lockSession = useSecurityStore((s) => s.lockSession);
 
   const cycleTheme = () => {
     const nextIdx = (THEME_ORDER.indexOf(theme) + 1) % THEME_ORDER.length;
@@ -146,6 +149,16 @@ export function AppShell() {
             >
               <ThemeIcon className="h-4 w-4" />
             </button>
+
+            <button
+              type="button"
+              onClick={lockSession}
+              title="Kunci aplikasi"
+              aria-label="Kunci aplikasi"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-line bg-surface-elevated text-ink-muted transition-colors hover:bg-surface-subtle hover:text-ink cursor-pointer"
+            >
+              <Lock className="h-4 w-4" />
+            </button>
           </div>
         </header>
 
@@ -185,7 +198,7 @@ export function AppShell() {
                         ? { duration: 0 }
                         : { type: 'spring', stiffness: 460, damping: 36 }
                     }
-                    className="absolute inset-0 rounded-xl bg-surface-subtle border border-line"
+                    className="absolute inset-0 rounded-xl border border-line bg-surface-subtle"
                   />
                 )}
                 <Icon className="relative z-10 h-4 w-4" />

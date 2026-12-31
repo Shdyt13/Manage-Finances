@@ -11,3 +11,12 @@ export {
   type ReportResult,
   type CashFlowPoint,
 } from './report.service';
+export { securityService, type VerifyPinResult } from './security.service';
+export {
+  backupService,
+  type BackupPayload,
+  type EncryptedBackupEnvelope,
+  type RestoreMode,
+  type RestoreResult,
+  type BackupInspectResult,
+} from './backup.service';
