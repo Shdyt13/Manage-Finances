@@ -1,3 +1,5 @@
-// Phase 2: IndexedDB (Dexie.js) schema, migrations, dan repository akan diimplementasikan di sini.
-export const DB_NAME = 'manage_finances_db';
-export const DB_VERSION = 1;
+export { db, DB_NAME, DB_VERSION, APP_VERSION } from './db';
+export { ensureDatabaseInitialized } from './migrations';
+export { transactionRepository, type TransactionQueryFilter } from './repositories/transaction.repository';
+export { settingsRepository, DEFAULT_PERSISTED_SETTINGS } from './repositories/settings.repository';
+export type { PersistedSettings, BackupHistoryRecord } from './schema';

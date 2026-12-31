@@ -1,7 +1,9 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   ArrowDownLeft,
+  ArrowRight,
   ArrowUpRight,
   Calendar,
   Plus,
@@ -9,8 +11,12 @@ import {
   Wallet,
 } from 'lucide-react';
 import {
+  DeleteTransactionDialog,
+  OpeningBalanceModal,
+  TransactionFormModal,
+} from '@/components/forms';
+import {
   NumberTicker,
-  SharedDetailModal,
   SharedTabs,
   StackingCardItem,
   StackingCards,
@@ -18,8 +24,19 @@ import {
 } from '@/components/motion';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
+import { TransactionRow } from '@/features/transactions/TransactionRow';
+import { financialService } from '@/services';
+import { useFinanceStore } from '@/stores/useFinanceStore';
 import { usePreferencesStore } from '@/stores/usePreferencesStore';
-import { formatIDR } from '@/utils/format';
+import type { Transaction, TransactionType } from '@/types';
+import {
+  formatFullDisplayDate,
+  formatMonthYear,
+  getIsoWeekRange,
+  getLocalDateString,
+  getMonthRange,
+} from '@/utils/date';
+import { formatSignedIDR } from '@/utils/format';
 
 type SummaryRange = 'today' | 'week' | 'month';
 
@@ -29,33 +46,75 @@ const RANGE_OPTIONS: { value: SummaryRange; label: string }[] = [
   { value: 'month', label: 'Bulan Ini' },
 ];
 
-const RANGE_LABELS: Record<SummaryRange, string> = {
-  today: '31 Desember 2026',
-  week: 'Minggu ISO 53 · 2026',
-  month: 'Desember 2026',
-};
-
 export function DashboardPage() {
   const hideBalances = usePreferencesStore((s) => s.hideBalances);
-  const [range, setRange] = useState<SummaryRange>('month');
-  const [activeModal, setActiveModal] = useState<'income' | 'expense' | null>(null);
+  const transactions = useFinanceStore((s) => s.transactions);
+  const openingBalance = useFinanceStore((s) => s.openingBalance);
+  const openingBalanceConfigured = useFinanceStore((s) => s.openingBalanceConfigured);
 
-  // Baseline kosong Phase 1 (data riil IndexedDB dihubungkan di Phase 2)
-  const openingBalance = 0;
-  const totalIncome = 0;
-  const totalExpense = 0;
-  const netBalance = totalIncome - totalExpense;
-  const closingBalance = openingBalance + netBalance;
+  const [range, setRange] = useState<SummaryRange>('month');
+  const [createType, setCreateType] = useState<TransactionType | null>(null);
+  const [editingTxn, setEditingTxn] = useState<Transaction | null>(null);
+  const [deletingTxn, setDeletingTxn] = useState<Transaction | null>(null);
+  const [showOpeningModal, setShowOpeningModal] = useState(false);
+
+  const now = useMemo(() => new Date(), []);
+  const todayStr = useMemo(() => getLocalDateString(now), [now]);
+  const isoWeek = useMemo(() => getIsoWeekRange(now), [now]);
+  const monthRange = useMemo(() => getMonthRange(now), [now]);
+
+  const rangeLabel = useMemo(() => {
+    if (range === 'today') return formatFullDisplayDate(now);
+    if (range === 'week') return `Minggu ISO ${isoWeek.weekNumber} · ${isoWeek.isoYear}`;
+    return formatMonthYear(now);
+  }, [range, now, isoWeek]);
+
+  const periodTransactions = useMemo(() => {
+    if (range === 'today') {
+      return transactions.filter((t) => t.date === todayStr);
+    }
+    if (range === 'week') {
+      return transactions.filter((t) => t.date >= isoWeek.start && t.date <= isoWeek.end);
+    }
+    return transactions.filter((t) => t.date >= monthRange.start && t.date <= monthRange.end);
+  }, [transactions, range, todayStr, isoWeek, monthRange]);
+
+  const summary = useMemo(
+    () =>
+      financialService.calculateDashboardSummary(
+        transactions,
+        periodTransactions,
+        openingBalance,
+      ),
+    [transactions, periodTransactions, openingBalance],
+  );
+
+  const recentTransactions = useMemo(() => transactions.slice(0, 5), [transactions]);
 
   return (
     <div className="space-y-6">
+      {/* Banner Saldo Awal jika belum pernah dikonfigurasi */}
+      {!openingBalanceConfigured && (
+        <div className="flex flex-col gap-3 rounded-2xl border border-line bg-surface-elevated p-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="text-sm font-semibold text-ink">Atur Saldo Awal Anda</p>
+            <p className="mt-0.5 text-xs text-ink-muted">
+              Tentukan saldo pembuka dalam Rupiah agar saldo berjalan dihitung akurat.
+            </p>
+          </div>
+          <Button size="sm" variant="primary" onClick={() => setShowOpeningModal(true)}>
+            Atur Saldo Awal
+          </Button>
+        </div>
+      )}
+
       {/* Header Controls */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="text-xs font-medium text-ink-subtle">Periode Ringkasan</p>
           <p className="mt-0.5 flex items-center gap-1.5 text-sm font-medium text-ink">
             <Calendar className="h-3.5 w-3.5 text-ink-muted" />
-            <TextScramble text={RANGE_LABELS[range]} charset="alphanumeric" durationMs={220} />
+            <TextScramble text={rangeLabel} charset="alphanumeric" durationMs={220} />
           </p>
         </div>
         <SharedTabs
@@ -81,13 +140,21 @@ export function DashboardPage() {
                 {hideBalances ? (
                   <TextScramble text="Rp •••••••" charset="numeric" durationMs={240} />
                 ) : (
-                  <NumberTicker value={closingBalance} />
+                  <NumberTicker value={summary.closingBalance} />
                 )}
               </div>
               <p className="mt-1.5 text-xs text-ink-subtle">
                 Selisih periode:{' '}
-                <span className="font-medium text-ink tabular-nums">
-                  {hideBalances ? 'Rp •••••' : formatIDR(netBalance)}
+                <span
+                  className={`font-medium tabular-nums ${
+                    summary.netBalance > 0
+                      ? 'text-income'
+                      : summary.netBalance < 0
+                        ? 'text-expense'
+                        : 'text-ink'
+                  }`}
+                >
+                  {hideBalances ? 'Rp •••••' : formatSignedIDR(summary.netBalance)}
                 </span>
               </p>
             </div>
@@ -108,7 +175,7 @@ export function DashboardPage() {
                 {hideBalances ? (
                   <TextScramble text="Rp ••••••" charset="numeric" />
                 ) : (
-                  <NumberTicker value={totalIncome} />
+                  <NumberTicker value={summary.totalIncome} />
                 )}
               </p>
             </div>
@@ -125,7 +192,7 @@ export function DashboardPage() {
                 {hideBalances ? (
                   <TextScramble text="Rp ••••••" charset="numeric" />
                 ) : (
-                  <NumberTicker value={totalExpense} />
+                  <NumberTicker value={summary.totalExpense} />
                 )}
               </p>
             </div>
@@ -137,7 +204,7 @@ export function DashboardPage() {
               <Button
                 variant="outline"
                 className="w-full justify-center border-line"
-                onClick={() => setActiveModal('income')}
+                onClick={() => setCreateType('income')}
               >
                 <Plus className="h-4 w-4 text-income" />
                 <span>Pemasukan</span>
@@ -147,7 +214,7 @@ export function DashboardPage() {
               <Button
                 variant="primary"
                 className="w-full justify-center"
-                onClick={() => setActiveModal('expense')}
+                onClick={() => setCreateType('expense')}
               >
                 <Plus className="h-4 w-4" />
                 <span>Pengeluaran</span>
@@ -156,69 +223,94 @@ export function DashboardPage() {
           </div>
         </StackingCardItem>
 
-        {/* Card 2: Grafik Arus Keuangan */}
+        {/* Card 2: Grafik Arus Keuangan (Recharts dihubungkan di Phase 3) */}
         <StackingCardItem index={1} className="p-5 sm:p-6">
           <div className="flex items-center justify-between gap-2">
             <div>
               <h2 className="text-sm font-semibold text-ink">Arus Keuangan</h2>
               <p className="mt-0.5 text-xs text-ink-muted">
-                Perbandingan pemasukan dan pengeluaran periode terpilih
+                Perbandingan pemasukan dan pengeluaran ({periodTransactions.length} transaksi di
+                periode ini)
               </p>
             </div>
             <TrendingUp className="h-4 w-4 text-ink-subtle" />
           </div>
 
-          <div className="mt-4 flex h-40 flex-col items-center justify-center rounded-xl border border-dashed border-line bg-surface-subtle/60 px-4 text-center">
-            <p className="text-sm font-medium text-ink">Belum ada data arus keuangan</p>
+          <div className="mt-4 flex h-36 flex-col items-center justify-center rounded-xl border border-dashed border-line bg-surface-subtle/60 px-4 text-center">
+            <p className="text-sm font-medium text-ink">Visualisasi grafik interaktif</p>
             <p className="mt-1 max-w-xs text-xs text-ink-muted">
-              Grafik otomatis aktif setelah transaksi pertama dicatat pada Phase 2 &amp; 3.
+              Grafik batang &amp; tren arus kas (Recharts) akan ditambahkan pada Phase 3.
             </p>
           </div>
         </StackingCardItem>
 
         {/* Card 3: Transaksi Terbaru */}
         <StackingCardItem index={2} className="p-5 sm:p-6">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-2">
             <div>
               <h2 className="text-sm font-semibold text-ink">Transaksi Terbaru</h2>
               <p className="mt-0.5 text-xs text-ink-muted">
-                Catatan pemasukan dan pengeluaran terakhir Anda
+                5 catatan terakhir dari database lokal perangkat Anda
               </p>
             </div>
-            <Badge variant="neutral">0 catatan</Badge>
+            <Link
+              to="/transactions"
+              className="inline-flex items-center gap-1 text-xs font-medium text-ink-muted transition-colors hover:text-ink"
+            >
+              <span>Lihat semua</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
           </div>
 
-          <div className="mt-4 rounded-xl border border-dashed border-line bg-surface-subtle/60 px-4 py-8 text-center">
-            <p className="text-sm font-medium text-ink">Belum ada transaksi</p>
-            <p className="mt-1 text-xs text-ink-muted">
-              Mulai catat transaksi harian Anda. Seluruh data tersimpan lokal di perangkat ini.
-            </p>
-          </div>
+          {recentTransactions.length === 0 ? (
+            <div className="mt-4 rounded-xl border border-dashed border-line bg-surface-subtle/60 px-4 py-8 text-center">
+              <p className="text-sm font-medium text-ink">Belum ada transaksi</p>
+              <p className="mt-1 text-xs text-ink-muted">
+                Klik tombol Pemasukan atau Pengeluaran di atas untuk mencatat transaksi pertama.
+              </p>
+            </div>
+          ) : (
+            <div className="mt-4 space-y-2">
+              {recentTransactions.map((txn) => (
+                <TransactionRow
+                  key={txn.id}
+                  transaction={txn}
+                  hideBalance={hideBalances}
+                  onEdit={setEditingTxn}
+                  onDelete={setDeletingTxn}
+                />
+              ))}
+            </div>
+          )}
         </StackingCardItem>
       </StackingCards>
 
-      {/* Shared Element Modal Preview untuk Form Input Phase 2 */}
-      <SharedDetailModal
-        isOpen={activeModal !== null}
-        layoutId={activeModal === 'income' ? 'quick-action-income' : 'quick-action-expense'}
-        title={activeModal === 'income' ? 'Tambah Pemasukan' : 'Tambah Pengeluaran'}
-        subtitle="Penyimpanan IndexedDB (Dexie.js) & validasi form akan diaktifkan di Phase 2."
-        onClose={() => setActiveModal(null)}
-      >
-        <div className="space-y-4">
-          <div className="rounded-xl border border-line bg-surface-subtle p-4 text-xs leading-relaxed text-ink-muted">
-            Fondasi UI, sistem tema adaptif, dan transisi Shared Element sudah siap. Pada{' '}
-            <strong className="font-medium text-ink">Phase 2 — Core Finance</strong>, dialog ini
-            akan terhubung langsung ke form nominal Rupiah integer, tanggal lokal, dan repository
-            IndexedDB.
-          </div>
-          <div className="flex justify-end">
-            <Button variant="primary" size="sm" onClick={() => setActiveModal(null)}>
-              Mengerti
-            </Button>
-          </div>
-        </div>
-      </SharedDetailModal>
+      {/* Modals */}
+      <TransactionFormModal
+        isOpen={createType !== null}
+        mode="create"
+        defaultType={createType ?? 'expense'}
+        layoutId={createType === 'income' ? 'quick-action-income' : 'quick-action-expense'}
+        onClose={() => setCreateType(null)}
+      />
+
+      <TransactionFormModal
+        isOpen={editingTxn !== null}
+        mode="edit"
+        transaction={editingTxn}
+        layoutId={editingTxn ? `txn-row-${editingTxn.id}` : undefined}
+        onClose={() => setEditingTxn(null)}
+      />
+
+      <DeleteTransactionDialog
+        transaction={deletingTxn}
+        onClose={() => setDeletingTxn(null)}
+      />
+
+      <OpeningBalanceModal
+        isOpen={showOpeningModal}
+        onClose={() => setShowOpeningModal(false)}
+      />
     </div>
   );
 }
