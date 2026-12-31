@@ -236,10 +236,10 @@ export function DashboardPage() {
         </div>
       </section>
 
-      {/* Stacking Cards untuk Analisis & Riwayat Terbaru (offsetStepPx agar judul kartu tetap terbaca) */}
+      {/* Stacking Cards untuk Analisis & Riwayat Terbaru */}
       <StackingCards>
         {/* Card 1: Grafik Arus Keuangan (Recharts) */}
-        <StackingCardItem index={0} baseTopPx={80} offsetStepPx={56} className="p-5 sm:p-6">
+        <StackingCardItem index={0} baseTopPx={16} offsetStepPx={56} className="p-5 sm:p-6">
           <div className="flex items-center justify-between gap-2">
             <div>
               <h2 className="text-sm font-semibold text-ink">Arus Keuangan</h2>
@@ -266,7 +266,7 @@ export function DashboardPage() {
         </StackingCardItem>
 
         {/* Card 2: Transaksi Terbaru */}
-        <StackingCardItem index={1} baseTopPx={80} offsetStepPx={56} className="p-5 sm:p-6">
+        <StackingCardItem index={1} baseTopPx={16} offsetStepPx={56} className="p-5 sm:p-6">
           <div className="flex items-center justify-between gap-2">
             <div>
               <h2 className="text-sm font-semibold text-ink">Transaksi Terbaru</h2>

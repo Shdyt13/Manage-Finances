@@ -2,16 +2,16 @@ export function AmbientMoneyBackground() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden select-none"
+      className="pointer-events-none fixed inset-0 z-0 overflow-hidden select-none"
     >
       {/* Ambient Brand Glows */}
       <div className="absolute -top-24 -left-20 h-96 w-96 rounded-full bg-income/18 blur-3xl dark:bg-income/22" />
-      <div className="absolute top-12 -right-24 h-[28rem] w-[28rem] rounded-full bg-brand-blue/18 blur-3xl dark:bg-brand-blue/24" />
+      <div className="absolute top-12 -right-24 h-112 w-112 rounded-full bg-brand-blue/18 blur-3xl dark:bg-brand-blue/24" />
       <div className="absolute -bottom-24 left-1/3 h-80 w-80 rounded-full bg-expense/12 blur-3xl dark:bg-expense/16" />
 
       {/* Abstract Scattered Banknotes & Coins SVG */}
       <svg
-        className="h-full w-full opacity-[0.42] dark:opacity-[0.34]"
+        className="h-full w-full opacity-[0.58] dark:opacity-[0.46]"
         viewBox="0 0 1440 900"
         preserveAspectRatio="xMidYMid slice"
         fill="none"

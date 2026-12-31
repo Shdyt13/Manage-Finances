@@ -59,12 +59,12 @@ export function AppShell() {
     ) ?? NAV_ITEMS[0];
 
   return (
-    <div className="relative min-h-screen text-ink md:flex">
+    <div className="relative flex h-dvh w-full overflow-hidden text-ink">
       <AmbientMoneyBackground />
 
-      {/* Desktop & Tablet Frosted Glass Sidebar (Sticky agar navigasi tetap terlihat) */}
-      <aside className="glass-panel hidden md:sticky md:top-0 md:flex md:h-screen md:w-64 md:shrink-0 md:flex-col md:border-r">
-        <div className="flex h-16 items-center gap-3 border-b border-line px-5">
+      {/* Desktop & Tablet Frosted Glass Sidebar (Terkunci penuh setinggi layar) */}
+      <aside className="glass-panel relative z-10 hidden h-full w-64 shrink-0 flex-col border-r md:flex">
+        <div className="flex h-16 shrink-0 items-center gap-3 border-b border-line px-5">
           <BrandLogo variant="shortcut" className="h-9 w-9 shadow-sm" />
           <div className="min-w-0">
             <p className="truncate font-display text-sm font-bold leading-tight text-ink">
@@ -74,7 +74,7 @@ export function AppShell() {
           </div>
         </div>
 
-        <nav className="flex-1 space-y-1 p-3" aria-label="Navigasi utama">
+        <nav className="flex-1 overflow-y-auto space-y-1 p-3" aria-label="Navigasi utama">
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const isActive = item.end
@@ -109,7 +109,7 @@ export function AppShell() {
           })}
         </nav>
 
-        <div className="border-t border-line p-4">
+        <div className="shrink-0 border-t border-line p-4">
           <InstallAppButton variant="sidebar" />
           <div className="glass-subtle flex items-center gap-2 rounded-xl px-3 py-2 text-xs text-ink-muted">
             <HardDrive className="h-3.5 w-3.5 shrink-0 text-income" />
@@ -119,9 +119,9 @@ export function AppShell() {
       </aside>
 
       {/* Main Column */}
-      <div className="flex min-h-screen flex-1 flex-col">
-        {/* Top Frosted Glass Header */}
-        <header className="glass-panel sticky top-0 z-30 flex h-14 items-center justify-between border-b px-4 md:h-16 md:px-8">
+      <div className="relative z-10 flex h-full min-w-0 flex-1 flex-col overflow-hidden">
+        {/* Top Frosted Glass Header (Terkunci di atas, tidak ikut tergeser) */}
+        <header className="glass-panel z-30 flex h-14 shrink-0 items-center justify-between border-b px-4 md:h-16 md:px-8">
           <div className="flex items-center gap-2.5">
             <BrandLogo variant="shortcut" className="h-8 w-8 shadow-sm md:hidden" />
             <h1 className="font-display text-base font-bold text-ink md:text-lg">
@@ -166,53 +166,55 @@ export function AppShell() {
           </div>
         </header>
 
-        {/* Page Content */}
-        <main className="mx-auto w-full max-w-4xl flex-1 px-4 pt-5 pb-24 md:px-8 md:pt-7 md:pb-12">
-          <PwaStatusBanner />
-          <Outlet />
+        {/* Scrollable Page Content Area */}
+        <main className="flex-1 overflow-y-auto overscroll-contain">
+          <div className="mx-auto w-full max-w-4xl px-4 pt-5 pb-8 md:px-8 md:pt-7 md:pb-12">
+            <PwaStatusBanner />
+            <Outlet />
+          </div>
         </main>
+
+        {/* Mobile Frosted Glass Bottom Navigation (Terkunci di bawah) */}
+        <nav
+          aria-label="Navigasi bawah"
+          className="glass-panel z-40 shrink-0 border-t px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] md:hidden"
+        >
+          <div className="mx-auto grid max-w-md grid-cols-4 gap-1">
+            {NAV_ITEMS.map((item) => {
+              const Icon = item.icon;
+              const isActive = item.end
+                ? location.pathname === item.to
+                : location.pathname.startsWith(item.to);
+
+              return (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.end}
+                  className={cn(
+                    'relative flex flex-col items-center justify-center gap-1 rounded-xl py-2 text-[11px] font-medium transition-colors',
+                    isActive ? 'text-brand-blue' : 'text-ink-muted',
+                  )}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="mobile-nav-active"
+                      transition={
+                        prefersReducedMotion
+                          ? { duration: 0 }
+                          : { type: 'spring', stiffness: 460, damping: 36 }
+                      }
+                      className="absolute inset-0 rounded-xl border border-brand-blue/25 bg-brand-blue-soft"
+                    />
+                  )}
+                  <Icon className="relative z-10 h-4 w-4" />
+                  <span className="relative z-10">{item.label}</span>
+                </NavLink>
+              );
+            })}
+          </div>
+        </nav>
       </div>
-
-      {/* Mobile Frosted Glass Bottom Navigation */}
-      <nav
-        aria-label="Navigasi bawah"
-        className="glass-panel fixed right-0 bottom-0 left-0 z-40 border-t px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] md:hidden"
-      >
-        <div className="mx-auto grid max-w-md grid-cols-4 gap-1">
-          {NAV_ITEMS.map((item) => {
-            const Icon = item.icon;
-            const isActive = item.end
-              ? location.pathname === item.to
-              : location.pathname.startsWith(item.to);
-
-            return (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.end}
-                className={cn(
-                  'relative flex flex-col items-center justify-center gap-1 rounded-xl py-2 text-[11px] font-medium transition-colors',
-                  isActive ? 'text-brand-blue' : 'text-ink-muted',
-                )}
-              >
-                {isActive && (
-                  <motion.span
-                    layoutId="mobile-nav-active"
-                    transition={
-                      prefersReducedMotion
-                        ? { duration: 0 }
-                        : { type: 'spring', stiffness: 460, damping: 36 }
-                    }
-                    className="absolute inset-0 rounded-xl border border-brand-blue/25 bg-brand-blue-soft"
-                  />
-                )}
-                <Icon className="relative z-10 h-4 w-4" />
-                <span className="relative z-10">{item.label}</span>
-              </NavLink>
-            );
-          })}
-        </div>
-      </nav>
     </div>
   );
 }

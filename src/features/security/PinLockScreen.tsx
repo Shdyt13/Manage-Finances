@@ -121,7 +121,7 @@ export function PinLockScreen() {
   return (
     <div className="relative flex min-h-screen items-center justify-center px-4 py-10 text-ink">
       <AmbientMoneyBackground />
-      <div className="glass-card w-full max-w-md rounded-2xl p-6 sm:p-7">
+      <div className="glass-card relative z-10 w-full max-w-md rounded-2xl p-6 sm:p-7">
         {/* Brand & Status */}
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
