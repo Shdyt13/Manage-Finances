@@ -18,6 +18,7 @@ import { useSecurityStore } from '@/stores/useSecurityStore';
 import { PwaStatusBanner } from '@/components/layout/PwaStatusBanner';
 import { InstallAppButton } from '@/components/layout/InstallAppButton';
 import { AmbientMoneyBackground } from '@/components/layout/AmbientMoneyBackground';
+import { ElasticScrollArea } from '@/components/layout/ElasticScrollArea';
 import { BrandLogo } from '@/components/ui/BrandLogo';
 import { cn } from '@/utils/cn';
 import type { ThemeMode } from '@/types';
@@ -166,13 +167,13 @@ export function AppShell() {
           </div>
         </header>
 
-        {/* Scrollable Page Content Area */}
-        <main className="flex-1 overflow-y-auto overscroll-contain">
+        {/* Scrollable Page Content Area dengan pantulan halus di batas atas & bawah */}
+        <ElasticScrollArea className="flex-1 overflow-y-auto overscroll-y-contain">
           <div className="mx-auto w-full max-w-4xl px-4 pt-5 pb-8 md:px-8 md:pt-7 md:pb-12">
             <PwaStatusBanner />
             <Outlet />
           </div>
-        </main>
+        </ElasticScrollArea>
 
         {/* Mobile Frosted Glass Bottom Navigation (Terkunci di bawah) */}
         <nav

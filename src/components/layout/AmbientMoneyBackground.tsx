@@ -4,10 +4,10 @@ export function AmbientMoneyBackground() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden select-none"
     >
-      {/* Ambient Brand Glows */}
-      <div className="absolute -top-24 -left-20 h-96 w-96 rounded-full bg-income/18 blur-3xl dark:bg-income/22" />
-      <div className="absolute top-12 -right-24 h-112 w-112 rounded-full bg-brand-blue/18 blur-3xl dark:bg-brand-blue/24" />
-      <div className="absolute -bottom-24 left-1/3 h-80 w-80 rounded-full bg-expense/12 blur-3xl dark:bg-expense/16" />
+      {/* Subtle Ambient Brand Glows (efek pantulan tipis) */}
+      <div className="absolute -top-24 -left-20 h-72 w-72 rounded-full bg-income/8 blur-3xl dark:bg-income/10" />
+      <div className="absolute top-12 -right-24 h-80 w-80 rounded-full bg-brand-blue/8 blur-3xl dark:bg-brand-blue/11" />
+      <div className="absolute -bottom-24 left-1/3 h-64 w-64 rounded-full bg-expense/6 blur-3xl dark:bg-expense/8" />
 
       {/* Abstract Scattered Banknotes & Coins SVG */}
       <svg

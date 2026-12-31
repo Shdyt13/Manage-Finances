@@ -17,7 +17,6 @@ import {
   TransactionFormModal,
 } from '@/components/forms';
 import {
-  NumberTicker,
   SharedTabs,
   StackingCardItem,
   StackingCards,
@@ -37,7 +36,7 @@ import {
   getLocalDateString,
   getMonthRange,
 } from '@/utils/date';
-import { formatSignedIDR } from '@/utils/format';
+import { formatIDR, formatSignedIDR } from '@/utils/format';
 
 type SummaryRange = 'today' | 'week' | 'month';
 
@@ -134,14 +133,14 @@ export function DashboardPage() {
 
       {/* Hero Card: Saldo Berjalan & Quick Actions (non-sticky agar tombol tidak pernah tertutup) */}
       <section className="glass-card relative overflow-hidden rounded-2xl p-5 sm:p-6">
-        {/* Subtle Brand Accent Sheen */}
+        {/* Subtle Brand Accent Sheen (pantulan tipis) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-20 -right-16 h-48 w-48 rounded-full bg-brand-blue/15 blur-3xl"
+          className="pointer-events-none absolute -top-24 -right-20 h-40 w-40 rounded-full bg-brand-blue/7 blur-3xl"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-20 -left-12 h-40 w-40 rounded-full bg-income/12 blur-3xl"
+          className="pointer-events-none absolute -bottom-24 -left-16 h-36 w-36 rounded-full bg-income/6 blur-3xl"
         />
         <div className="relative flex items-start justify-between gap-4">
           <div>
@@ -153,7 +152,7 @@ export function DashboardPage() {
               {hideBalances ? (
                 <TextScramble text="Rp •••••••" charset="numeric" durationMs={240} />
               ) : (
-                <NumberTicker value={summary.closingBalance} />
+                <span className="tabular-nums">{formatIDR(summary.closingBalance)}</span>
               )}
             </div>
             <p className="mt-1.5 text-xs text-ink-subtle">
@@ -188,7 +187,7 @@ export function DashboardPage() {
               {hideBalances ? (
                 <TextScramble text="Rp ••••••" charset="numeric" />
               ) : (
-                <NumberTicker value={summary.totalIncome} />
+                <span className="tabular-nums">{formatIDR(summary.totalIncome)}</span>
               )}
             </p>
           </div>
@@ -205,7 +204,7 @@ export function DashboardPage() {
               {hideBalances ? (
                 <TextScramble text="Rp ••••••" charset="numeric" />
               ) : (
-                <NumberTicker value={summary.totalExpense} />
+                <span className="tabular-nums">{formatIDR(summary.totalExpense)}</span>
               )}
             </p>
           </div>

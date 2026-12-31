@@ -8,7 +8,7 @@ export interface StackingCardsProps {
 }
 
 export function StackingCards({ children, className }: StackingCardsProps) {
-  return <div className={cn('relative flex flex-col gap-4', className)}>{children}</div>;
+  return <div className={cn('relative flex flex-col gap-5', className)}>{children}</div>;
 }
 
 export interface StackingCardItemProps {
@@ -21,25 +21,18 @@ export interface StackingCardItemProps {
 
 export function StackingCardItem({
   index,
-  baseTopPx = 76,
-  offsetStepPx = 12,
   children,
   className,
 }: StackingCardItemProps) {
   const prefersReducedMotion = useReducedMotion();
-  const stickyTop = baseTopPx + index * offsetStepPx;
 
   return (
     <motion.div
-      style={{
-        top: `${stickyTop}px`,
-        zIndex: index + 1,
-      }}
-      initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.28, delay: index * 0.04, ease: [0.22, 1, 0.36, 1] }}
+      initial={prefersReducedMotion ? false : { opacity: 0, y: 14, scale: 0.99 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      transition={{ duration: 0.3, delay: index * 0.05, ease: [0.22, 1, 0.36, 1] }}
       className={cn(
-        'glass-card sticky rounded-2xl transition-colors',
+        'glass-card relative rounded-2xl transition-all duration-200 hover:-translate-y-0.5',
         className,
       )}
     >

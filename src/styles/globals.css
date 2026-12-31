@@ -29,14 +29,14 @@
 :root {
   color-scheme: light;
   /* Brand Light Palette anchored to #0F172A, #3B82F6, #10B981, #EF4444 */
-  --surface: #f1f5f9;
-  --surface-elevated: rgba(255, 255, 255, 0.72);
-  --surface-subtle: rgba(241, 245, 249, 0.72);
+  --surface: #e2e8f0;
+  --surface-elevated: rgba(255, 255, 255, 0.82);
+  --surface-subtle: rgba(241, 245, 249, 0.78);
   --ink: #0f172a;
   --ink-muted: #475569;
   --ink-subtle: #64748b;
-  --line: rgba(15, 23, 42, 0.09);
-  --line-strong: rgba(15, 23, 42, 0.18);
+  --line: rgba(15, 23, 42, 0.1);
+  --line-strong: rgba(15, 23, 42, 0.2);
   --accent: #3b82f6;
   --accent-ink: #ffffff;
 
@@ -48,25 +48,28 @@
   --expense: #ef4444;
   --expense-soft: rgba(239, 68, 68, 0.11);
 
-  --glass-bg: rgba(255, 255, 255, 0.68);
-  --glass-bg-strong: rgba(255, 255, 255, 0.84);
-  --glass-border: rgba(255, 255, 255, 0.85);
-  --glass-ring: rgba(15, 23, 42, 0.07);
-  --glass-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --glass-bg: rgba(255, 255, 255, 0.8);
+  --glass-bg-strong: rgba(255, 255, 255, 0.9);
+  --glass-border: rgba(255, 255, 255, 0.72);
+  --glass-ring: rgba(15, 23, 42, 0.08);
+  --glass-shadow:
+    0 12px 28px -8px rgba(15, 23, 42, 0.14),
+    0 4px 10px -2px rgba(15, 23, 42, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
   --grid-line: rgba(15, 23, 42, 0.035);
 }
 
 .dark {
   color-scheme: dark;
-  /* Brand Dark Palette anchored to Base Navy #0F172A */
-  --surface: #0b1120;
-  --surface-elevated: rgba(15, 23, 42, 0.64);
-  --surface-subtle: rgba(30, 41, 59, 0.56);
+  /* Brand Dark Palette: background lebih gelap dari card agar card menonjol */
+  --surface: #060b16;
+  --surface-elevated: rgba(20, 31, 54, 0.78);
+  --surface-subtle: rgba(30, 41, 59, 0.68);
   --ink: #f8fafc;
   --ink-muted: #94a3b8;
   --ink-subtle: #64748b;
-  --line: rgba(148, 163, 184, 0.16);
-  --line-strong: rgba(148, 163, 184, 0.28);
+  --line: rgba(148, 163, 184, 0.18);
+  --line-strong: rgba(148, 163, 184, 0.3);
   --accent: #3b82f6;
   --accent-ink: #ffffff;
 
@@ -78,11 +81,14 @@
   --expense: #ef4444;
   --expense-soft: rgba(239, 68, 68, 0.16);
 
-  --glass-bg: rgba(15, 23, 42, 0.62);
-  --glass-bg-strong: rgba(15, 23, 42, 0.82);
-  --glass-border: rgba(255, 255, 255, 0.11);
-  --glass-ring: rgba(148, 163, 184, 0.08);
-  --glass-shadow: 0 14px 36px -12px rgba(2, 6, 23, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  --glass-bg: rgba(20, 31, 54, 0.76);
+  --glass-bg-strong: rgba(15, 23, 42, 0.88);
+  --glass-border: rgba(148, 163, 184, 0.18);
+  --glass-ring: rgba(148, 163, 184, 0.1);
+  --glass-shadow:
+    0 16px 36px -8px rgba(2, 6, 23, 0.85),
+    0 6px 14px -4px rgba(2, 6, 23, 0.58),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
   --grid-line: rgba(148, 163, 184, 0.05);
 }
 
@@ -114,16 +120,16 @@
 /* Glassmorphism Card & Surface Primitives */
 .glass-card {
   background: var(--glass-bg);
-  backdrop-filter: blur(18px) saturate(150%);
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(125%);
+  -webkit-backdrop-filter: blur(14px) saturate(125%);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-shadow);
 }
 
 .glass-panel {
   background: var(--glass-bg-strong);
-  backdrop-filter: blur(22px) saturate(165%);
-  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  backdrop-filter: blur(16px) saturate(130%);
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
   border-color: var(--line);
 }
 

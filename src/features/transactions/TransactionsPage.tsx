@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { ArrowDownLeft, ArrowUpRight, Calendar, Plus, RotateCcw, Search } from 'lucide-react';
 import { DeleteTransactionDialog, TransactionFormModal } from '@/components/forms';
-import { NumberTicker, SharedTabs, TextScramble } from '@/components/motion';
+import { SharedTabs, TextScramble } from '@/components/motion';
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent } from '@/components/ui/Card';
 import { TransactionRow } from '@/features/transactions/TransactionRow';
@@ -9,6 +9,7 @@ import { financialService } from '@/services';
 import { useFinanceStore } from '@/stores/useFinanceStore';
 import { usePreferencesStore } from '@/stores/usePreferencesStore';
 import type { Transaction } from '@/types';
+import { formatIDR } from '@/utils/format';
 
 type FilterType = 'all' | 'income' | 'expense';
 
@@ -127,7 +128,7 @@ export function TransactionsPage() {
               {hideBalances ? (
                 <TextScramble text="Rp •••••" charset="numeric" />
               ) : (
-                <NumberTicker value={filteredSummary.totalIncome} />
+                <span className="tabular-nums">{formatIDR(filteredSummary.totalIncome)}</span>
               )}
             </p>
           </div>
@@ -137,7 +138,7 @@ export function TransactionsPage() {
               {hideBalances ? (
                 <TextScramble text="Rp •••••" charset="numeric" />
               ) : (
-                <NumberTicker value={filteredSummary.totalExpense} />
+                <span className="tabular-nums">{formatIDR(filteredSummary.totalExpense)}</span>
               )}
             </p>
           </div>
@@ -147,7 +148,7 @@ export function TransactionsPage() {
               {hideBalances ? (
                 <TextScramble text="Rp •••••" charset="numeric" />
               ) : (
-                <NumberTicker value={filteredSummary.netBalance} />
+                <span className="tabular-nums">{formatIDR(filteredSummary.netBalance)}</span>
               )}
             </p>
           </div>

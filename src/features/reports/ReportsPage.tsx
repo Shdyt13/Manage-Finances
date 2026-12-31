@@ -4,7 +4,6 @@ import { Calendar, ChevronRight } from 'lucide-react';
 import { CashFlowChart } from '@/components/charts/CashFlowChart';
 import { DeleteTransactionDialog, TransactionFormModal } from '@/components/forms';
 import {
-  NumberTicker,
   SharedDetailModal,
   SharedTabs,
   TextScramble,
@@ -149,7 +148,7 @@ export function ReportsPage() {
                 {hideBalances ? (
                   <TextScramble text="Rp ••••••" charset="numeric" />
                 ) : (
-                  <NumberTicker value={report.totals.totalIncome} />
+                  <span className="tabular-nums">{formatIDR(report.totals.totalIncome)}</span>
                 )}
               </p>
             </div>
@@ -159,7 +158,7 @@ export function ReportsPage() {
                 {hideBalances ? (
                   <TextScramble text="Rp ••••••" charset="numeric" />
                 ) : (
-                  <NumberTicker value={report.totals.totalExpense} />
+                  <span className="tabular-nums">{formatIDR(report.totals.totalExpense)}</span>
                 )}
               </p>
             </div>
@@ -177,7 +176,7 @@ export function ReportsPage() {
                 {hideBalances ? (
                   <TextScramble text="Rp ••••••" charset="numeric" />
                 ) : (
-                  <NumberTicker value={report.totals.netBalance} />
+                  <span className="tabular-nums">{formatIDR(report.totals.netBalance)}</span>
                 )}
               </p>
             </div>
