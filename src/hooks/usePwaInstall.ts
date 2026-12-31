@@ -1,32 +1,19 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
+import {
+  usePwaInstallStore,
+  type BeforeInstallPromptEvent,
+  type DevicePlatform,
+} from '@/stores/usePwaInstallStore';
 
-interface BeforeInstallPromptEvent extends Event {
-  prompt: () => Promise<void>;
-  userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
-}
+export type { DevicePlatform };
 
-export type DevicePlatform = 'ios' | 'android' | 'desktop';
-
-function detectPlatform(): DevicePlatform {
-  if (typeof navigator === 'undefined') return 'desktop';
-  const ua = navigator.userAgent.toLowerCase();
-  if (/iphone|ipad|ipod/.test(ua)) return 'ios';
-  if (/android/.test(ua)) return 'android';
-  return 'desktop';
-}
-
-function checkStandalone(): boolean {
-  if (typeof window === 'undefined') return false;
-  const standaloneMedia = window.matchMedia?.('(display-mode: standalone)').matches ?? false;
-  const iosStandalone =
-    'standalone' in navigator && Boolean((navigator as { standalone?: boolean }).standalone);
-  return standaloneMedia || iosStandalone;
-}
-
-export function usePwaInstall() {
-  const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
-  const [isInstalled, setIsInstalled] = useState<boolean>(checkStandalone);
-  const [platform] = useState<DevicePlatform>(detectPlatform);
+/**
+ * Pasang listener global satu kali di root AppProviders agar event `beforeinstallprompt`
+ * tidak pernah terlewat sebelum pengguna membuka halaman lain.
+ */
+export function usePwaInstallListener() {
+  const setDeferredPrompt = usePwaInstallStore((s) => s.setDeferredPrompt);
+  const setInstalled = usePwaInstallStore((s) => s.setInstalled);
 
   useEffect(() => {
     const handleBeforeInstall = (event: Event) => {
@@ -35,8 +22,7 @@ export function usePwaInstall() {
     };
 
     const handleAppInstalled = () => {
-      setIsInstalled(true);
-      setDeferredPrompt(null);
+      setInstalled(true);
     };
 
     window.addEventListener('beforeinstallprompt', handleBeforeInstall);
@@ -45,17 +31,14 @@ export function usePwaInstall() {
       window.removeEventListener('beforeinstallprompt', handleBeforeInstall);
       window.removeEventListener('appinstalled', handleAppInstalled);
     };
-  }, []);
+  }, [setDeferredPrompt, setInstalled]);
+}
 
-  const promptInstall = async (): Promise<'accepted' | 'dismissed' | 'unavailable'> => {
-    if (!deferredPrompt) return 'unavailable';
-    await deferredPrompt.prompt();
-    const { outcome } = await deferredPrompt.userChoice;
-    if (outcome === 'accepted') {
-      setDeferredPrompt(null);
-    }
-    return outcome;
-  };
+export function usePwaInstall() {
+  const deferredPrompt = usePwaInstallStore((s) => s.deferredPrompt);
+  const isInstalled = usePwaInstallStore((s) => s.isInstalled);
+  const platform = usePwaInstallStore((s) => s.platform);
+  const promptInstall = usePwaInstallStore((s) => s.promptInstall);
 
   return {
     canPromptInstall: deferredPrompt !== null && !isInstalled,

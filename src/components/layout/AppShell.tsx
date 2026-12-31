@@ -16,6 +16,7 @@ import {
 import { usePreferencesStore } from '@/stores/usePreferencesStore';
 import { useSecurityStore } from '@/stores/useSecurityStore';
 import { PwaStatusBanner } from '@/components/layout/PwaStatusBanner';
+import { InstallAppButton } from '@/components/layout/InstallAppButton';
 import { cn } from '@/utils/cn';
 import type { ThemeMode } from '@/types';
 
@@ -107,6 +108,7 @@ export function AppShell() {
         </nav>
 
         <div className="border-t border-line p-4">
+          <InstallAppButton variant="sidebar" />
           <div className="flex items-center gap-2 rounded-xl border border-line bg-surface-subtle px-3 py-2 text-xs text-ink-muted">
             <HardDrive className="h-3.5 w-3.5 shrink-0 text-income" />
             <span className="truncate">Penyimpanan Lokal · v1.0.0</span>
@@ -128,6 +130,7 @@ export function AppShell() {
           </div>
 
           <div className="flex items-center gap-1.5">
+            <InstallAppButton variant="header" />
             <button
               type="button"
               onClick={toggleHideBalances}

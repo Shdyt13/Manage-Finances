@@ -1,7 +1,7 @@
 import { useEffect, type ReactNode } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { PinLockScreen } from '@/features/security/PinLockScreen';
-import { useAutoLock, useThemeSync } from '@/hooks';
+import { useAutoLock, usePwaInstallListener, useThemeSync } from '@/hooks';
 import { backupService } from '@/services';
 import { useFinanceStore } from '@/stores/useFinanceStore';
 import { useSecurityStore } from '@/stores/useSecurityStore';
@@ -9,6 +9,7 @@ import { useSecurityStore } from '@/stores/useSecurityStore';
 export function AppProviders({ children }: { children: ReactNode }) {
   useThemeSync();
   useAutoLock();
+  usePwaInstallListener();
 
   const isSecurityInitialized = useSecurityStore((s) => s.isInitialized);
   const isUnlocked = useSecurityStore((s) => s.isUnlocked);
