@@ -17,6 +17,8 @@ import { usePreferencesStore } from '@/stores/usePreferencesStore';
 import { useSecurityStore } from '@/stores/useSecurityStore';
 import { PwaStatusBanner } from '@/components/layout/PwaStatusBanner';
 import { InstallAppButton } from '@/components/layout/InstallAppButton';
+import { AmbientMoneyBackground } from '@/components/layout/AmbientMoneyBackground';
+import { BrandLogo } from '@/components/ui/BrandLogo';
 import { cn } from '@/utils/cn';
 import type { ThemeMode } from '@/types';
 
@@ -57,18 +59,18 @@ export function AppShell() {
     ) ?? NAV_ITEMS[0];
 
   return (
-    <div className="min-h-screen bg-surface text-ink md:flex">
-      {/* Desktop & Tablet Sidebar */}
-      <aside className="hidden md:flex md:w-64 md:shrink-0 md:flex-col md:border-r md:border-line md:bg-surface-elevated">
+    <div className="relative min-h-screen text-ink md:flex">
+      <AmbientMoneyBackground />
+
+      {/* Desktop & Tablet Frosted Glass Sidebar (Sticky agar navigasi tetap terlihat) */}
+      <aside className="glass-panel hidden md:sticky md:top-0 md:flex md:h-screen md:w-64 md:shrink-0 md:flex-col md:border-r">
         <div className="flex h-16 items-center gap-3 border-b border-line px-5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent text-accent-ink">
-            <span className="font-display text-sm font-bold tracking-tight">MF</span>
-          </div>
+          <BrandLogo variant="shortcut" className="h-9 w-9 shadow-sm" />
           <div className="min-w-0">
-            <p className="truncate font-display text-sm font-semibold leading-tight text-ink">
+            <p className="truncate font-display text-sm font-bold leading-tight text-ink">
               Manage Finances
             </p>
-            <p className="truncate text-[11px] text-ink-subtle">Local-First · IDR</p>
+            <p className="truncate text-[11px] text-ink-subtle">Local-First · Offline-First</p>
           </div>
         </div>
 
@@ -86,7 +88,7 @@ export function AppShell() {
                 end={item.end}
                 className={cn(
                   'relative flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors',
-                  isActive ? 'text-ink' : 'text-ink-muted hover:text-ink',
+                  isActive ? 'text-brand-blue' : 'text-ink-muted hover:text-ink',
                 )}
               >
                 {isActive && (
@@ -97,7 +99,7 @@ export function AppShell() {
                         ? { duration: 0 }
                         : { type: 'spring', stiffness: 420, damping: 34 }
                     }
-                    className="absolute inset-0 rounded-xl border border-line bg-surface-subtle"
+                    className="absolute inset-0 rounded-xl border border-brand-blue/25 bg-brand-blue-soft"
                   />
                 )}
                 <Icon className="relative z-10 h-4 w-4 shrink-0" />
@@ -109,22 +111,20 @@ export function AppShell() {
 
         <div className="border-t border-line p-4">
           <InstallAppButton variant="sidebar" />
-          <div className="flex items-center gap-2 rounded-xl border border-line bg-surface-subtle px-3 py-2 text-xs text-ink-muted">
+          <div className="glass-subtle flex items-center gap-2 rounded-xl px-3 py-2 text-xs text-ink-muted">
             <HardDrive className="h-3.5 w-3.5 shrink-0 text-income" />
-            <span className="truncate">Penyimpanan Lokal · v1.0.0</span>
+            <span className="truncate">IndexedDB Lokal · v1.0.0</span>
           </div>
         </div>
       </aside>
 
       {/* Main Column */}
       <div className="flex min-h-screen flex-1 flex-col">
-        {/* Top Header */}
-        <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-line bg-surface/90 px-4 backdrop-blur-md md:h-16 md:px-8">
+        {/* Top Frosted Glass Header */}
+        <header className="glass-panel sticky top-0 z-30 flex h-14 items-center justify-between border-b px-4 md:h-16 md:px-8">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-accent text-accent-ink md:hidden">
-              <span className="font-display text-xs font-bold">MF</span>
-            </div>
-            <h1 className="font-display text-base font-semibold text-ink md:text-lg">
+            <BrandLogo variant="shortcut" className="h-8 w-8 shadow-sm md:hidden" />
+            <h1 className="font-display text-base font-bold text-ink md:text-lg">
               {currentNav.label}
             </h1>
           </div>
@@ -136,7 +136,7 @@ export function AppShell() {
               onClick={toggleHideBalances}
               title={hideBalances ? 'Tampilkan nominal' : 'Sembunyikan nominal'}
               aria-label={hideBalances ? 'Tampilkan nominal' : 'Sembunyikan nominal'}
-              className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-line bg-surface-elevated px-2.5 text-xs font-medium text-ink-muted transition-colors hover:bg-surface-subtle hover:text-ink cursor-pointer"
+              className="glass-card inline-flex h-9 items-center gap-1.5 rounded-xl px-2.5 text-xs font-medium text-ink-muted transition-colors hover:border-brand-blue/35 hover:text-ink cursor-pointer"
             >
               {hideBalances ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
               <span className="hidden sm:inline">
@@ -149,7 +149,7 @@ export function AppShell() {
               onClick={cycleTheme}
               title={THEME_META[theme].label}
               aria-label={THEME_META[theme].label}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-line bg-surface-elevated text-ink-muted transition-colors hover:bg-surface-subtle hover:text-ink cursor-pointer"
+              className="glass-card inline-flex h-9 w-9 items-center justify-center rounded-xl text-ink-muted transition-colors hover:border-brand-blue/35 hover:text-ink cursor-pointer"
             >
               <ThemeIcon className="h-4 w-4" />
             </button>
@@ -159,7 +159,7 @@ export function AppShell() {
               onClick={lockSession}
               title="Kunci aplikasi"
               aria-label="Kunci aplikasi"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-line bg-surface-elevated text-ink-muted transition-colors hover:bg-surface-subtle hover:text-ink cursor-pointer"
+              className="glass-card inline-flex h-9 w-9 items-center justify-center rounded-xl text-ink-muted transition-colors hover:border-brand-blue/35 hover:text-ink cursor-pointer"
             >
               <Lock className="h-4 w-4" />
             </button>
@@ -173,10 +173,10 @@ export function AppShell() {
         </main>
       </div>
 
-      {/* Mobile Bottom Navigation */}
+      {/* Mobile Frosted Glass Bottom Navigation */}
       <nav
         aria-label="Navigasi bawah"
-        className="fixed right-0 bottom-0 left-0 z-40 border-t border-line bg-surface-elevated/95 px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-md md:hidden"
+        className="glass-panel fixed right-0 bottom-0 left-0 z-40 border-t px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] md:hidden"
       >
         <div className="mx-auto grid max-w-md grid-cols-4 gap-1">
           {NAV_ITEMS.map((item) => {
@@ -192,7 +192,7 @@ export function AppShell() {
                 end={item.end}
                 className={cn(
                   'relative flex flex-col items-center justify-center gap-1 rounded-xl py-2 text-[11px] font-medium transition-colors',
-                  isActive ? 'text-ink' : 'text-ink-muted',
+                  isActive ? 'text-brand-blue' : 'text-ink-muted',
                 )}
               >
                 {isActive && (
@@ -203,7 +203,7 @@ export function AppShell() {
                         ? { duration: 0 }
                         : { type: 'spring', stiffness: 460, damping: 36 }
                     }
-                    className="absolute inset-0 rounded-xl border border-line bg-surface-subtle"
+                    className="absolute inset-0 rounded-xl border border-brand-blue/25 bg-brand-blue-soft"
                   />
                 )}
                 <Icon className="relative z-10 h-4 w-4" />

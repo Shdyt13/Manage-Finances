@@ -101,7 +101,7 @@ export function DashboardPage() {
     <div className="space-y-6">
       {/* Banner Saldo Awal jika belum pernah dikonfigurasi */}
       {!openingBalanceConfigured && (
-        <div className="flex flex-col gap-3 rounded-2xl border border-line bg-surface-elevated p-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="glass-card flex flex-col gap-3 rounded-2xl border-brand-blue/25 p-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="text-sm font-semibold text-ink">Atur Saldo Awal Anda</p>
             <p className="mt-0.5 text-xs text-ink-muted">
@@ -132,105 +132,114 @@ export function DashboardPage() {
         />
       </div>
 
-      {/* Stacking Cards untuk Ringkasan Utama */}
-      <StackingCards>
-        {/* Card 1: Saldo Berjalan & Quick Actions */}
-        <StackingCardItem index={0} className="p-5 sm:p-6">
-          <div className="flex items-start justify-between gap-4">
-            <div>
-              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted">
-                <Wallet className="h-3.5 w-3.5" />
-                Saldo Berjalan
+      {/* Hero Card: Saldo Berjalan & Quick Actions (non-sticky agar tombol tidak pernah tertutup) */}
+      <section className="glass-card relative overflow-hidden rounded-2xl p-5 sm:p-6">
+        {/* Subtle Brand Accent Sheen */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-20 -right-16 h-48 w-48 rounded-full bg-brand-blue/15 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-20 -left-12 h-40 w-40 rounded-full bg-income/12 blur-3xl"
+        />
+        <div className="relative flex items-start justify-between gap-4">
+          <div>
+            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted">
+              <Wallet className="h-3.5 w-3.5 text-brand-blue" />
+              Saldo Berjalan
+            </span>
+            <div className="mt-2 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+              {hideBalances ? (
+                <TextScramble text="Rp •••••••" charset="numeric" durationMs={240} />
+              ) : (
+                <NumberTicker value={summary.closingBalance} />
+              )}
+            </div>
+            <p className="mt-1.5 text-xs text-ink-subtle">
+              Selisih periode:{' '}
+              <span
+                className={`font-medium tabular-nums ${
+                  summary.netBalance > 0
+                    ? 'text-income'
+                    : summary.netBalance < 0
+                      ? 'text-expense'
+                      : 'text-ink'
+                }`}
+              >
+                {hideBalances ? 'Rp •••••' : formatSignedIDR(summary.netBalance)}
               </span>
-              <div className="mt-2 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-                {hideBalances ? (
-                  <TextScramble text="Rp •••••••" charset="numeric" durationMs={240} />
-                ) : (
-                  <NumberTicker value={summary.closingBalance} />
-                )}
-              </div>
-              <p className="mt-1.5 text-xs text-ink-subtle">
-                Selisih periode:{' '}
-                <span
-                  className={`font-medium tabular-nums ${
-                    summary.netBalance > 0
-                      ? 'text-income'
-                      : summary.netBalance < 0
-                        ? 'text-expense'
-                        : 'text-ink'
-                  }`}
-                >
-                  {hideBalances ? 'Rp •••••' : formatSignedIDR(summary.netBalance)}
-                </span>
-              </p>
+            </p>
+          </div>
+          <Badge variant="brand">IDR</Badge>
+        </div>
+
+        {/* Ringkasan Pemasukan & Pengeluaran */}
+        <div className="relative mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="glass-subtle rounded-xl border-income/20 p-3.5">
+            <div className="flex items-center justify-between">
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted">
+                <ArrowDownLeft className="h-3.5 w-3.5 text-income" />
+                Pemasukan
+              </span>
+              <Badge variant="income">Masuk</Badge>
             </div>
-            <Badge variant="neutral">IDR</Badge>
+            <p className="mt-2 font-display text-xl font-semibold text-income">
+              {hideBalances ? (
+                <TextScramble text="Rp ••••••" charset="numeric" />
+              ) : (
+                <NumberTicker value={summary.totalIncome} />
+              )}
+            </p>
           </div>
 
-          {/* Ringkasan Pemasukan & Pengeluaran */}
-          <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <div className="rounded-xl border border-line bg-surface-subtle p-3.5">
-              <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted">
-                  <ArrowDownLeft className="h-3.5 w-3.5 text-income" />
-                  Pemasukan
-                </span>
-                <Badge variant="income">Masuk</Badge>
-              </div>
-              <p className="mt-2 font-display text-xl font-semibold text-income">
-                {hideBalances ? (
-                  <TextScramble text="Rp ••••••" charset="numeric" />
-                ) : (
-                  <NumberTicker value={summary.totalIncome} />
-                )}
-              </p>
+          <div className="glass-subtle rounded-xl border-expense/20 p-3.5">
+            <div className="flex items-center justify-between">
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted">
+                <ArrowUpRight className="h-3.5 w-3.5 text-expense" />
+                Pengeluaran
+              </span>
+              <Badge variant="expense">Keluar</Badge>
             </div>
-
-            <div className="rounded-xl border border-line bg-surface-subtle p-3.5">
-              <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted">
-                  <ArrowUpRight className="h-3.5 w-3.5 text-expense" />
-                  Pengeluaran
-                </span>
-                <Badge variant="expense">Keluar</Badge>
-              </div>
-              <p className="mt-2 font-display text-xl font-semibold text-expense">
-                {hideBalances ? (
-                  <TextScramble text="Rp ••••••" charset="numeric" />
-                ) : (
-                  <NumberTicker value={summary.totalExpense} />
-                )}
-              </p>
-            </div>
+            <p className="mt-2 font-display text-xl font-semibold text-expense">
+              {hideBalances ? (
+                <TextScramble text="Rp ••••••" charset="numeric" />
+              ) : (
+                <NumberTicker value={summary.totalExpense} />
+              )}
+            </p>
           </div>
+        </div>
 
-          {/* Quick Actions */}
-          <div className="mt-4 grid grid-cols-2 gap-2.5">
-            <motion.div layoutId="quick-action-income">
-              <Button
-                variant="outline"
-                className="w-full justify-center border-line"
-                onClick={() => setCreateType('income')}
-              >
-                <Plus className="h-4 w-4 text-income" />
-                <span>Pemasukan</span>
-              </Button>
-            </motion.div>
-            <motion.div layoutId="quick-action-expense">
-              <Button
-                variant="primary"
-                className="w-full justify-center"
-                onClick={() => setCreateType('expense')}
-              >
-                <Plus className="h-4 w-4" />
-                <span>Pengeluaran</span>
-              </Button>
-            </motion.div>
-          </div>
-        </StackingCardItem>
+        {/* Quick Actions */}
+        <div className="relative mt-4 grid grid-cols-2 gap-2.5">
+          <motion.div layoutId="quick-action-income">
+            <Button
+              variant="income"
+              className="w-full justify-center"
+              onClick={() => setCreateType('income')}
+            >
+              <Plus className="h-4 w-4" />
+              <span>Pemasukan</span>
+            </Button>
+          </motion.div>
+          <motion.div layoutId="quick-action-expense">
+            <Button
+              variant="expense"
+              className="w-full justify-center"
+              onClick={() => setCreateType('expense')}
+            >
+              <Plus className="h-4 w-4" />
+              <span>Pengeluaran</span>
+            </Button>
+          </motion.div>
+        </div>
+      </section>
 
-        {/* Card 2: Grafik Arus Keuangan (Recharts) */}
-        <StackingCardItem index={1} className="p-5 sm:p-6">
+      {/* Stacking Cards untuk Analisis & Riwayat Terbaru (offsetStepPx agar judul kartu tetap terbaca) */}
+      <StackingCards>
+        {/* Card 1: Grafik Arus Keuangan (Recharts) */}
+        <StackingCardItem index={0} baseTopPx={80} offsetStepPx={56} className="p-5 sm:p-6">
           <div className="flex items-center justify-between gap-2">
             <div>
               <h2 className="text-sm font-semibold text-ink">Arus Keuangan</h2>
@@ -256,8 +265,8 @@ export function DashboardPage() {
           </div>
         </StackingCardItem>
 
-        {/* Card 3: Transaksi Terbaru */}
-        <StackingCardItem index={2} className="p-5 sm:p-6">
+        {/* Card 2: Transaksi Terbaru */}
+        <StackingCardItem index={1} baseTopPx={80} offsetStepPx={56} className="p-5 sm:p-6">
           <div className="flex items-center justify-between gap-2">
             <div>
               <h2 className="text-sm font-semibold text-ink">Transaksi Terbaru</h2>

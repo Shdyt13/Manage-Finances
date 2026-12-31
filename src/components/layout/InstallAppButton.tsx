@@ -31,7 +31,7 @@ export function InstallAppButton({ variant = 'header' }: InstallAppButtonProps) 
         <button
           type="button"
           onClick={() => void handleClick()}
-          className="mb-2 flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-3 py-2 text-xs font-medium text-accent-ink transition-opacity hover:opacity-90 cursor-pointer"
+          className="mb-2 flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-3 py-2 text-xs font-medium text-accent-ink shadow-[0_6px_18px_-6px_rgba(59,130,246,0.55)] transition-all hover:brightness-110 cursor-pointer"
         >
           <Download className="h-3.5 w-3.5" />
           <span>Instal Shortcut</span>
@@ -42,7 +42,7 @@ export function InstallAppButton({ variant = 'header' }: InstallAppButtonProps) 
           onClick={() => void handleClick()}
           title="Instal shortcut aplikasi"
           aria-label="Instal shortcut aplikasi"
-          className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-accent px-2.5 text-xs font-medium text-accent-ink transition-opacity hover:opacity-90 cursor-pointer"
+          className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-accent px-2.5 text-xs font-medium text-accent-ink shadow-[0_6px_18px_-6px_rgba(59,130,246,0.55)] transition-all hover:brightness-110 cursor-pointer"
         >
           <Download className="h-3.5 w-3.5" />
           <span className="hidden sm:inline">Instal</span>

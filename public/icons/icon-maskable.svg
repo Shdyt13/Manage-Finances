@@ -1,7 +1,32 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
-  <rect width="512" height="512" fill="#09090B" />
-  <rect x="116" y="156" width="280" height="200" rx="30" stroke="#FAFAFA" stroke-width="22" />
-  <path d="M116 220H396" stroke="#FAFAFA" stroke-width="22" />
-  <rect x="292" y="262" width="64" height="44" rx="12" fill="#10B981" />
-  <circle cx="170" cy="284" r="12" fill="#FAFAFA" />
+  <defs>
+    <linearGradient id="bg" x1="48" y1="32" x2="464" y2="488" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E293B" />
+      <stop offset="48%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#090E1A" />
+    </linearGradient>
+    <linearGradient id="green" x1="112" y1="384" x2="392" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#059669" />
+      <stop offset="55%" stop-color="#10B981" />
+      <stop offset="100%" stop-color="#34D399" />
+    </linearGradient>
+    <linearGradient id="blue" x1="184" y1="352" x2="404" y2="224" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1D4ED8" />
+      <stop offset="55%" stop-color="#3B82F6" />
+      <stop offset="100%" stop-color="#60A5FA" />
+    </linearGradient>
+    <linearGradient id="red" x1="288" y1="392" x2="380" y2="296" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#DC2626" />
+      <stop offset="55%" stop-color="#EF4444" />
+      <stop offset="100%" stop-color="#F87171" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)" />
+  <g transform="translate(56 56) scale(0.78)">
+    <path d="M312 400V322C312 314 318 308 326 308H386" stroke="url(#red)" stroke-width="46" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M108 392V188C108 154 148 140 170 166L224 230" stroke="url(#green)" stroke-width="48" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M184 308L344 148" stroke="url(#green)" stroke-width="48" stroke-linecap="round" />
+    <path d="M292 104L400 92L380 200Z" fill="url(#green)" stroke="url(#green)" stroke-width="8" stroke-linejoin="round" />
+    <path d="M180 312C172 342 208 364 234 340L322 254C332 244 345 238 359 238H406" stroke="url(#blue)" stroke-width="48" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
 </svg>

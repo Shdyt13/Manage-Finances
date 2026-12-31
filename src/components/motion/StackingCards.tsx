@@ -39,7 +39,7 @@ export function StackingCardItem({
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.28, delay: index * 0.04, ease: [0.22, 1, 0.36, 1] }}
       className={cn(
-        'sticky rounded-2xl border border-line bg-surface-elevated transition-colors',
+        'glass-card sticky rounded-2xl transition-colors',
         className,
       )}
     >

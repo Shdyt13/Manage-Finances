@@ -100,7 +100,7 @@ export function ReportsPage() {
 
       {/* Custom Date Picker */}
       {period === 'custom' && (
-        <div className="flex flex-wrap items-center gap-2.5 rounded-2xl border border-line bg-surface-elevated p-3.5">
+        <div className="glass-card flex flex-wrap items-center gap-2.5 rounded-2xl p-3.5">
           <div className="flex items-center gap-1.5 text-xs font-medium text-ink-muted">
             <Calendar className="h-3.5 w-3.5" />
             <span>Pilih Rentang:</span>
@@ -204,7 +204,7 @@ export function ReportsPage() {
             </div>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[540px] border-collapse text-left text-sm">
+              <table className="w-full min-w-135 border-collapse text-left text-sm">
                 <thead>
                   <tr className="border-y border-line bg-surface-subtle/60 text-xs font-medium text-ink-muted">
                     <th className="py-2.5 pr-3 pl-5">Periode</th>

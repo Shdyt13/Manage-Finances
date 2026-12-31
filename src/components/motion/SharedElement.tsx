@@ -32,7 +32,7 @@ export function SharedTabs<T extends string>({
     <div
       role="tablist"
       className={cn(
-        'inline-flex items-center gap-1 rounded-xl border border-line bg-surface-subtle p-1',
+        'glass-subtle inline-flex items-center gap-1 rounded-xl p-1',
         className,
       )}
     >
@@ -48,7 +48,7 @@ export function SharedTabs<T extends string>({
             className={cn(
               'relative z-10 inline-flex items-center justify-center gap-1.5 rounded-lg font-medium transition-colors cursor-pointer whitespace-nowrap',
               size === 'sm' ? 'px-2.5 py-1 text-xs' : 'px-3 py-1.5 text-xs sm:text-sm',
-              isActive ? 'text-ink' : 'text-ink-muted hover:text-ink',
+              isActive ? 'text-brand-blue' : 'text-ink-muted hover:text-ink',
             )}
           >
             {isActive && (
@@ -59,7 +59,7 @@ export function SharedTabs<T extends string>({
                     ? { duration: 0 }
                     : { type: 'spring', stiffness: 460, damping: 36 }
                 }
-                className="absolute inset-0 -z-10 rounded-lg border border-line bg-surface-elevated"
+                className="glass-card absolute inset-0 -z-10 rounded-lg border-brand-blue/25"
               />
             )}
             {option.icon}
@@ -109,7 +109,7 @@ export function SharedDetailModal({
             exit={{ opacity: 0 }}
             transition={{ duration: prefersReducedMotion ? 0 : 0.18 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/45 backdrop-blur-[2px]"
+            className="fixed inset-0 bg-brand-navy/50 backdrop-blur-sm"
             aria-hidden="true"
           />
           <motion.div
@@ -121,7 +121,7 @@ export function SharedDetailModal({
             role="dialog"
             aria-modal="true"
             aria-label={title}
-            className="relative z-10 w-full max-w-lg rounded-t-2xl border border-line bg-surface-elevated p-5 sm:rounded-2xl"
+            className="glass-card glass-panel relative z-10 w-full max-w-lg rounded-t-2xl p-5 sm:rounded-2xl"
           >
             <div className="flex items-start justify-between gap-4 pb-4 border-b border-line">
               <div>

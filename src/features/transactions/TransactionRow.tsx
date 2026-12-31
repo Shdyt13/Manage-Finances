@@ -22,7 +22,7 @@ export function TransactionRow({
   return (
     <motion.div
       layoutId={`txn-row-${transaction.id}`}
-      className="group flex items-center justify-between gap-3 rounded-xl border border-line bg-surface-elevated px-3.5 py-3 transition-colors hover:border-line-strong"
+      className="glass-subtle group flex items-center justify-between gap-3 rounded-xl px-3.5 py-3 transition-all hover:border-brand-blue/30"
     >
       <div className="flex min-w-0 items-center gap-3">
         <div

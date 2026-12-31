@@ -1,7 +1,9 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { AlertTriangle, Eye, EyeOff, Lock, ShieldCheck, Unlock } from 'lucide-react';
 import { SharedDetailModal, TextScramble } from '@/components/motion';
+import { AmbientMoneyBackground } from '@/components/layout/AmbientMoneyBackground';
 import { Badge } from '@/components/ui/Badge';
+import { BrandLogo } from '@/components/ui/BrandLogo';
 import { Button } from '@/components/ui/Button';
 import { securityService } from '@/services';
 import { useFinanceStore } from '@/stores/useFinanceStore';
@@ -117,19 +119,18 @@ export function PinLockScreen() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-surface px-4 py-10 text-ink">
-      <div className="w-full max-w-md rounded-2xl border border-line bg-surface-elevated p-6 sm:p-7">
+    <div className="relative flex min-h-screen items-center justify-center px-4 py-10 text-ink">
+      <AmbientMoneyBackground />
+      <div className="glass-card w-full max-w-md rounded-2xl p-6 sm:p-7">
         {/* Brand & Status */}
         <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent text-accent-ink">
-              <span className="font-display text-sm font-bold">MF</span>
-            </div>
+          <div className="flex items-center gap-3">
+            <BrandLogo variant="shortcut" className="h-11 w-11 shadow-md" />
             <div>
-              <p className="font-display text-sm font-semibold leading-tight text-ink">
+              <p className="font-display text-base font-bold leading-tight text-ink">
                 Manage Finances
               </p>
-              <p className="text-[11px] text-ink-subtle">Local-First · Privasi Perangkat</p>
+              <p className="text-[11px] text-ink-subtle">Local-First · Offline-First</p>
             </div>
           </div>
 

@@ -86,7 +86,7 @@ export function TransactionsPage() {
       </div>
 
       {/* Date Range Filter */}
-      <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-line bg-surface-elevated p-3">
+      <div className="glass-card flex flex-wrap items-center gap-2 rounded-2xl p-3">
         <div className="flex items-center gap-1.5 text-xs font-medium text-ink-muted">
           <Calendar className="h-3.5 w-3.5" />
           <span>Rentang:</span>
@@ -121,7 +121,7 @@ export function TransactionsPage() {
       {/* Filtered Summary Strip */}
       {filteredTransactions.length > 0 && (
         <div className="grid grid-cols-3 gap-2.5">
-          <div className="rounded-xl border border-line bg-surface-elevated px-3.5 py-2.5">
+          <div className="glass-card rounded-xl px-3.5 py-2.5">
             <p className="text-[11px] text-ink-muted">Pemasukan</p>
             <p className="mt-0.5 font-mono text-sm font-semibold text-income">
               {hideBalances ? (
@@ -131,7 +131,7 @@ export function TransactionsPage() {
               )}
             </p>
           </div>
-          <div className="rounded-xl border border-line bg-surface-elevated px-3.5 py-2.5">
+          <div className="glass-card rounded-xl px-3.5 py-2.5">
             <p className="text-[11px] text-ink-muted">Pengeluaran</p>
             <p className="mt-0.5 font-mono text-sm font-semibold text-expense">
               {hideBalances ? (
@@ -141,7 +141,7 @@ export function TransactionsPage() {
               )}
             </p>
           </div>
-          <div className="rounded-xl border border-line bg-surface-elevated px-3.5 py-2.5">
+          <div className="glass-card rounded-xl px-3.5 py-2.5">
             <p className="text-[11px] text-ink-muted">Selisih</p>
             <p className="mt-0.5 font-mono text-sm font-semibold text-ink">
               {hideBalances ? (
