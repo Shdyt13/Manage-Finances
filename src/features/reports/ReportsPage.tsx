@@ -83,8 +83,8 @@ export function ReportsPage() {
 
   return (
     <div className="space-y-5">
-      {/* 6 Period Tabs */}
-      <div className="-mx-4 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
+      {/* 6 Period Tabs: grid 3x2 di mobile agar tidak scroll samping, inline di desktop */}
+      <div>
         <SharedTabs
           layoutId="reports-period-tabs"
           options={PERIOD_OPTIONS}
@@ -94,6 +94,7 @@ export function ReportsPage() {
             setSelectedRowKey(null);
           }}
           size="sm"
+          className="grid w-full grid-cols-3 sm:inline-flex sm:w-auto"
         />
       </div>
 
