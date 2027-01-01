@@ -82,7 +82,6 @@ export interface SharedDetailModalProps {
 
 export function SharedDetailModal({
   isOpen,
-  layoutId,
   title,
   subtitle,
   onClose,
@@ -107,21 +106,24 @@ export function SharedDetailModal({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: prefersReducedMotion ? 0 : 0.18 }}
+            transition={{ duration: prefersReducedMotion ? 0 : 0.16, ease: 'easeOut' }}
             onClick={onClose}
-            className="fixed inset-0 bg-brand-navy/50 backdrop-blur-sm"
+            className="fixed inset-0 bg-brand-navy/55 will-change-[opacity]"
             aria-hidden="true"
           />
           <motion.div
-            layoutId={prefersReducedMotion ? undefined : layoutId}
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={prefersReducedMotion ? undefined : { opacity: 0, y: 12 }}
-            transition={{ type: 'spring', stiffness: 380, damping: 34 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 24, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={prefersReducedMotion ? undefined : { opacity: 0, y: 16, scale: 0.98 }}
+            transition={
+              prefersReducedMotion
+                ? { duration: 0 }
+                : { duration: 0.2, ease: [0.22, 1, 0.36, 1] }
+            }
             role="dialog"
             aria-modal="true"
             aria-label={title}
-            className="glass-card glass-panel relative z-10 w-full max-w-lg rounded-t-2xl p-5 sm:rounded-2xl"
+            className="relative z-10 w-full max-w-lg rounded-t-2xl border border-line bg-surface-modal p-5 text-ink shadow-2xl will-change-[transform,opacity] sm:rounded-2xl"
           >
             <div className="flex items-start justify-between gap-4 pb-4 border-b border-line">
               <div>

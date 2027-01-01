@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { ArrowDownLeft, ArrowUpRight, Calendar, FileText } from 'lucide-react';
@@ -39,6 +39,7 @@ export function TransactionFormModal({
   const isSaving = useFinanceStore((s) => s.isSaving);
 
   const [amountDisplay, setAmountDisplay] = useState('');
+  const amountInputRef = useRef<HTMLInputElement>(null);
 
   const {
     register,
@@ -79,6 +80,16 @@ export function TransactionFormModal({
       });
       setAmountDisplay('');
     }
+
+    // Fokus otomatis hanya pada desktop setelah animasi buka selesai agar tidak memicu lag keyboard mobile
+    const isFinePointer =
+      typeof window !== 'undefined' && window.matchMedia?.('(pointer: fine)').matches;
+    if (!isFinePointer) return;
+
+    const timer = window.setTimeout(() => {
+      amountInputRef.current?.focus();
+    }, 210);
+    return () => window.clearTimeout(timer);
   }, [isOpen, mode, transaction, defaultType, reset]);
 
   const handleAmountChange = (raw: string) => {
@@ -143,11 +154,11 @@ export function TransactionFormModal({
               Rp
             </span>
             <input
+              ref={amountInputRef}
               id="txn-amount"
               type="text"
               inputMode="numeric"
               autoComplete="off"
-              autoFocus
               value={amountDisplay}
               onChange={(e) => handleAmountChange(e.target.value)}
               placeholder="0"

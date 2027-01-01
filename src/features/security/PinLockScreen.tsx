@@ -162,14 +162,20 @@ export function PinLockScreen() {
               <div className="relative">
                 <input
                   id="setup-pin"
-                  type={showPin ? 'text' : 'password'}
+                  name="mf_pin_setup"
+                  type="text"
                   inputMode="numeric"
-                  autoComplete="new-password"
-                  autoFocus
+                  autoComplete="off"
+                  autoCorrect="off"
+                  autoCapitalize="off"
+                  spellCheck={false}
+                  data-lpignore="true"
+                  data-1p-ignore="true"
+                  data-form-type="other"
                   value={pin}
                   onChange={(e) => handlePinInput(e.target.value, setPin)}
                   placeholder="Minimal 6 digit angka"
-                  className="h-11 w-full rounded-xl border border-line bg-surface-subtle pr-10 pl-3.5 font-mono text-base tracking-[0.2em] text-ink placeholder:tracking-normal placeholder:font-sans placeholder:text-sm focus:border-line-strong focus:bg-surface-elevated focus:outline-none"
+                  className={`h-11 w-full rounded-xl border border-line bg-surface-subtle pr-10 pl-3.5 font-mono text-base tracking-[0.2em] text-ink placeholder:tracking-normal placeholder:font-sans placeholder:text-sm focus:border-line-strong focus:bg-surface-elevated focus:outline-none ${!showPin && pin.length > 0 ? 'pin-masked' : ''}`}
                 />
                 <button
                   type="button"
@@ -191,13 +197,20 @@ export function PinLockScreen() {
               </label>
               <input
                 id="confirm-pin"
-                type={showPin ? 'text' : 'password'}
+                name="mf_pin_confirm"
+                type="text"
                 inputMode="numeric"
-                autoComplete="new-password"
+                autoComplete="off"
+                autoCorrect="off"
+                autoCapitalize="off"
+                spellCheck={false}
+                data-lpignore="true"
+                data-1p-ignore="true"
+                data-form-type="other"
                 value={confirmPin}
                 onChange={(e) => handlePinInput(e.target.value, setConfirmPin)}
                 placeholder="Ulangi PIN yang sama"
-                className="h-11 w-full rounded-xl border border-line bg-surface-subtle px-3.5 font-mono text-base tracking-[0.2em] text-ink placeholder:tracking-normal placeholder:font-sans placeholder:text-sm focus:border-line-strong focus:bg-surface-elevated focus:outline-none"
+                className={`h-11 w-full rounded-xl border border-line bg-surface-subtle px-3.5 font-mono text-base tracking-[0.2em] text-ink placeholder:tracking-normal placeholder:font-sans placeholder:text-sm focus:border-line-strong focus:bg-surface-elevated focus:outline-none ${!showPin && confirmPin.length > 0 ? 'pin-masked' : ''}`}
               />
             </div>
 
@@ -234,15 +247,21 @@ export function PinLockScreen() {
               <div className="relative">
                 <input
                   id="unlock-pin"
-                  type={showPin ? 'text' : 'password'}
+                  name="mf_pin_access"
+                  type="text"
                   inputMode="numeric"
-                  autoComplete="current-password"
-                  autoFocus
+                  autoComplete="off"
+                  autoCorrect="off"
+                  autoCapitalize="off"
+                  spellCheck={false}
+                  data-lpignore="true"
+                  data-1p-ignore="true"
+                  data-form-type="other"
                   disabled={remainingSec > 0 || isSubmitting}
                   value={pin}
                   onChange={(e) => handlePinInput(e.target.value, setPin)}
                   placeholder="Masukkan PIN Anda"
-                  className="h-12 w-full rounded-xl border border-line bg-surface-subtle pr-10 pl-3.5 font-mono text-lg tracking-[0.25em] text-ink placeholder:tracking-normal placeholder:font-sans placeholder:text-sm focus:border-line-strong focus:bg-surface-elevated focus:outline-none disabled:opacity-60"
+                  className={`h-12 w-full rounded-xl border border-line bg-surface-subtle pr-10 pl-3.5 font-mono text-lg tracking-[0.25em] text-ink placeholder:tracking-normal placeholder:font-sans placeholder:text-sm focus:border-line-strong focus:bg-surface-elevated focus:outline-none disabled:opacity-60 ${!showPin && pin.length > 0 ? 'pin-masked' : ''}`}
                 />
                 <button
                   type="button"

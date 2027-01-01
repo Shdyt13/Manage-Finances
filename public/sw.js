@@ -1,4 +1,4 @@
-const CACHE_NAME = 'manage-finances-static-v1.0.1';
+const CACHE_NAME = 'manage-finances-static-v1.0.2';
 const CORE_ASSETS = [
   '/',
   '/index.html',

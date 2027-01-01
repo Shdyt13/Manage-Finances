@@ -1,6 +1,5 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import {
   ArrowDownLeft,
   ArrowRight,
@@ -212,26 +211,22 @@ export function DashboardPage() {
 
         {/* Quick Actions */}
         <div className="relative mt-4 grid grid-cols-2 gap-2.5">
-          <motion.div layoutId="quick-action-income">
-            <Button
-              variant="income"
-              className="w-full justify-center"
-              onClick={() => setCreateType('income')}
-            >
-              <Plus className="h-4 w-4" />
-              <span>Pemasukan</span>
-            </Button>
-          </motion.div>
-          <motion.div layoutId="quick-action-expense">
-            <Button
-              variant="expense"
-              className="w-full justify-center"
-              onClick={() => setCreateType('expense')}
-            >
-              <Plus className="h-4 w-4" />
-              <span>Pengeluaran</span>
-            </Button>
-          </motion.div>
+          <Button
+            variant="income"
+            className="w-full justify-center"
+            onClick={() => setCreateType('income')}
+          >
+            <Plus className="h-4 w-4" />
+            <span>Pemasukan</span>
+          </Button>
+          <Button
+            variant="expense"
+            className="w-full justify-center"
+            onClick={() => setCreateType('expense')}
+          >
+            <Plus className="h-4 w-4" />
+            <span>Pengeluaran</span>
+          </Button>
         </div>
       </section>
 

@@ -77,7 +77,6 @@ export function OpeningBalanceModal({ isOpen, onClose }: OpeningBalanceModalProp
               id="opening-balance-input"
               type="text"
               inputMode="numeric"
-              autoFocus
               value={displayValue}
               onChange={(e) => handleInputChange(e.target.value)}
               className="h-12 w-full rounded-xl border border-line bg-surface-subtle pr-4 pl-11 font-display text-xl font-semibold text-ink tabular-nums focus:border-line-strong focus:bg-surface-elevated focus:outline-none"

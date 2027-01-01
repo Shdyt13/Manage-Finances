@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react';
-import { motion } from 'framer-motion';
 import { Calendar, ChevronRight } from 'lucide-react';
 import { CashFlowChart } from '@/components/charts/CashFlowChart';
 import { DeleteTransactionDialog, TransactionFormModal } from '@/components/forms';
@@ -216,9 +215,8 @@ export function ReportsPage() {
                 </thead>
                 <tbody className="divide-y divide-line">
                   {report.rows.map((row) => (
-                    <motion.tr
+                    <tr
                       key={row.key}
-                      layoutId={`report-row-${row.key}`}
                       onClick={() => setSelectedRowKey(row.key)}
                       className="cursor-pointer transition-colors hover:bg-surface-subtle/70"
                     >
@@ -249,7 +247,7 @@ export function ReportsPage() {
                           <ChevronRight className="h-3.5 w-3.5 text-ink-subtle" />
                         </span>
                       </td>
-                    </motion.tr>
+                    </tr>
                   ))}
                 </tbody>
               </table>

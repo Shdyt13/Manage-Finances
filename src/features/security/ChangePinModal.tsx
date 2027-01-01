@@ -71,11 +71,16 @@ export function ChangePinModal({ isOpen, onClose }: ChangePinModalProps) {
           </label>
           <input
             id="old-pin"
-            type="password"
+            name="mf_pin_old"
+            type="text"
             inputMode="numeric"
+            autoComplete="off"
+            spellCheck={false}
+            data-lpignore="true"
+            data-1p-ignore="true"
             value={currentPin}
             onChange={(e) => setCurrentPin(e.target.value.replace(/\D/g, '').slice(0, 12))}
-            className="h-10 w-full rounded-xl border border-line bg-surface-subtle px-3 font-mono text-sm tracking-[0.2em] text-ink focus:border-line-strong focus:outline-none"
+            className={`h-10 w-full rounded-xl border border-line bg-surface-subtle px-3 font-mono text-sm tracking-[0.2em] text-ink focus:border-line-strong focus:outline-none ${currentPin.length > 0 ? 'pin-masked' : ''}`}
           />
         </div>
 
@@ -85,11 +90,16 @@ export function ChangePinModal({ isOpen, onClose }: ChangePinModalProps) {
           </label>
           <input
             id="new-pin"
-            type="password"
+            name="mf_pin_new"
+            type="text"
             inputMode="numeric"
+            autoComplete="off"
+            spellCheck={false}
+            data-lpignore="true"
+            data-1p-ignore="true"
             value={newPin}
             onChange={(e) => setNewPin(e.target.value.replace(/\D/g, '').slice(0, 12))}
-            className="h-10 w-full rounded-xl border border-line bg-surface-subtle px-3 font-mono text-sm tracking-[0.2em] text-ink focus:border-line-strong focus:outline-none"
+            className={`h-10 w-full rounded-xl border border-line bg-surface-subtle px-3 font-mono text-sm tracking-[0.2em] text-ink focus:border-line-strong focus:outline-none ${newPin.length > 0 ? 'pin-masked' : ''}`}
           />
         </div>
 
@@ -99,11 +109,16 @@ export function ChangePinModal({ isOpen, onClose }: ChangePinModalProps) {
           </label>
           <input
             id="confirm-new-pin"
-            type="password"
+            name="mf_pin_new_confirm"
+            type="text"
             inputMode="numeric"
+            autoComplete="off"
+            spellCheck={false}
+            data-lpignore="true"
+            data-1p-ignore="true"
             value={confirmPin}
             onChange={(e) => setConfirmPin(e.target.value.replace(/\D/g, '').slice(0, 12))}
-            className="h-10 w-full rounded-xl border border-line bg-surface-subtle px-3 font-mono text-sm tracking-[0.2em] text-ink focus:border-line-strong focus:outline-none"
+            className={`h-10 w-full rounded-xl border border-line bg-surface-subtle px-3 font-mono text-sm tracking-[0.2em] text-ink focus:border-line-strong focus:outline-none ${confirmPin.length > 0 ? 'pin-masked' : ''}`}
           />
         </div>
 

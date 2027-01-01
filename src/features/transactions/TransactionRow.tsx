@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import { ArrowDownLeft, ArrowUpRight, Pencil, Trash2 } from 'lucide-react';
 import type { Transaction } from '@/types';
 import { formatDisplayDate } from '@/utils/date';
@@ -20,10 +19,7 @@ export function TransactionRow({
   const isIncome = transaction.type === 'income';
 
   return (
-    <motion.div
-      layoutId={`txn-row-${transaction.id}`}
-      className="glass-subtle group flex items-center justify-between gap-3 rounded-xl px-3.5 py-3 transition-all hover:border-brand-blue/30"
-    >
+    <div className="glass-subtle group flex items-center justify-between gap-3 rounded-xl px-3.5 py-3 transition-colors hover:border-brand-blue/30">
       <div className="flex min-w-0 items-center gap-3">
         <div
           className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
@@ -78,6 +74,6 @@ export function TransactionRow({
           </button>
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 }
